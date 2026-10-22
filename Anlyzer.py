@@ -1,16 +1,12 @@
-# ============================================================
+
 # AI FOOD NUTRITION ANALYZER
-# ============================================================
 
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-
-# ------------------------------------------------------------
 # 1. LOAD DATASET
-# ------------------------------------------------------------
 
 FILE_NAME = "indian_food_nutrition_100.csv"
 
@@ -29,19 +25,14 @@ except FileNotFoundError:
 
     raise
 
-
-# ------------------------------------------------------------
 # 2. CLEAN DATA
-# ------------------------------------------------------------
 
 df.columns = df.columns.str.strip()
 
 df["Food_Name"] = df["Food_Name"].astype(str).str.strip()
 
 
-# ------------------------------------------------------------
 # 3. CONVERT NUTRITION VALUES TO NUMBERS
-# ------------------------------------------------------------
 
 nutrition_columns = [
     "Calories_kcal",
@@ -60,10 +51,7 @@ for column in nutrition_columns:
             errors="coerce"
         )
 
-
-# ------------------------------------------------------------
 # 4. CHECK AVAILABLE COLUMNS
-# ------------------------------------------------------------
 
 available_nutrition_columns = []
 
@@ -73,18 +61,15 @@ for column in nutrition_columns:
         available_nutrition_columns.append(column)
 
 
-# ------------------------------------------------------------
 # 5. REMOVE MISSING VALUES
-# ------------------------------------------------------------
+
 
 df_clean = df.dropna(
     subset=available_nutrition_columns
 ).copy()
 
 
-# ------------------------------------------------------------
 # 6. NORMALIZE NUTRITION DATA
-# ------------------------------------------------------------
 
 nutrition_data = df_clean[
     available_nutrition_columns
@@ -114,9 +99,8 @@ nutrition_scaled = (
 ) / std_values
 
 
-# ------------------------------------------------------------
 # 7. CALCULATE FOOD SIMILARITY
-# ------------------------------------------------------------
+
 
 def calculate_cosine_similarity(data):
 
@@ -143,9 +127,7 @@ similarity_matrix = calculate_cosine_similarity(
 )
 
 
-# ------------------------------------------------------------
 # 8. SHOW FOOD GRAPH
-# ------------------------------------------------------------
 
 def show_food_graph(food):
 
@@ -235,9 +217,7 @@ def show_food_graph(food):
     plt.show()
 
 
-# ------------------------------------------------------------
 # 9. SHOW MACRONUTRIENT CHART
-# ------------------------------------------------------------
 
 def show_macronutrient_chart(food):
 
@@ -307,9 +287,8 @@ def show_macronutrient_chart(food):
     plt.show()
 
 
-# ------------------------------------------------------------
+
 # 10. FIND SIMILAR FOODS
-# ------------------------------------------------------------
 
 def find_similar_foods(
     food_name,
@@ -384,9 +363,7 @@ def find_similar_foods(
     print("=" * 60)
 
 
-# ------------------------------------------------------------
 # 11. FOOD INFORMATION
-# ------------------------------------------------------------
 
 def show_food_information(food_name):
 
@@ -396,9 +373,9 @@ def show_food_information(food_name):
     ]
 
 
-    # --------------------------------------------------------
+    
     # FOOD NOT FOUND
-    # --------------------------------------------------------
+   
 
     if result.empty:
 
@@ -432,16 +409,16 @@ def show_food_information(food_name):
         return
 
 
-    # --------------------------------------------------------
+   
     # GET FOOD
-    # --------------------------------------------------------
+   
 
     food = result.iloc[0]
 
 
-    # --------------------------------------------------------
+    
     # DISPLAY FOOD INFORMATION
-    # --------------------------------------------------------
+    
 
     print()
     print("=" * 60)
@@ -531,9 +508,9 @@ def show_food_information(food_name):
     print("=" * 60)
 
 
-    # --------------------------------------------------------
+    
     # SHOW GRAPH
-    # --------------------------------------------------------
+   
 
     print()
     print("Generating nutrition graph...")
@@ -541,9 +518,9 @@ def show_food_information(food_name):
     show_food_graph(food)
 
 
-    # --------------------------------------------------------
+  
     # SHOW MACRONUTRIENT CHART
-    # --------------------------------------------------------
+    
 
     print(
         "Generating macronutrient chart..."
@@ -552,9 +529,9 @@ def show_food_information(food_name):
     show_macronutrient_chart(food)
 
 
-    # --------------------------------------------------------
+    
     # FIND SIMILAR FOODS
-    # --------------------------------------------------------
+    
 
     print()
     print(
@@ -565,10 +542,8 @@ def show_food_information(food_name):
         food_name
     )
 
-
-# ------------------------------------------------------------
 # 12. MAIN PROGRAM
-# ------------------------------------------------------------
+
 
 print()
 print("=" * 60)
@@ -600,10 +575,9 @@ while True:
     ).strip()
 
 
-    # --------------------------------------------------------
+   
     # EXIT
-    # --------------------------------------------------------
-
+   
     if food_name.lower() == "exit":
 
         print()
@@ -618,10 +592,9 @@ while True:
         break
 
 
-    # --------------------------------------------------------
+    
     # EMPTY INPUT
-    # --------------------------------------------------------
-
+    
     if food_name == "":
 
         print(
@@ -631,9 +604,9 @@ while True:
         continue
 
 
-    # --------------------------------------------------------
+   
     # SHOW INFORMATION
-    # --------------------------------------------------------
+   
 
     show_food_information(
         food_name
